@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Will You Be My Valentine?</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ff4e50, #ff9a9e);
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        margin-top: 150px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 40px;
+        text-shadow: 2px 2px 5px #900;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    .yes-btn {
+        background-color: #ff0066;
+        color: white;
+    }
+
+    .no-btn {
+        background-color: white;
+        color: #ff0066;
+    }
+
+    .yes-btn:hover,
+    .no-btn:hover {
+        transform: scale(1.1);
+    }
+
+    /* Falling Hearts */
+    .heart {
+        width: 20px;
+        height: 20px;
+        position: absolute;
+        background-color: #ff6699;
+        transform: rotate(45deg);
+        animation: fall linear infinite;
+    }
+
+    .heart:before,
+    .heart:after {
+        content: "";
+        width: 20px;
+        height: 20px;
+        background-color: #ff6699;
+        position: absolute;
+        border-radius: 50%;
+    }
+
+    .heart:before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart:after {
+        left: 10px;
+        top: 0;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+        100% { transform: translateY(800px) rotate(45deg); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic">
+    <source src="tumsehi.mp3" type="audio/mp3">
+</audio>
+
+<div class="container" id="mainBox">
+    <h1>💖 Will You Be My Valentine? 💖</h1>
+    <button class="yes-btn" onclick="yesFunction()">Yes ❤️</button>
+    <button class="no-btn" onclick="noFunction()">No 💔</button>
+</div>
+
+<script>
+let noCount = 0;
+
+// No button logic
+function noFunction() {
+    noCount++;
+
+    if(noCount == 1){
+        document.querySelector("h1").innerText = "Think once more 😔";
+    }
+    else if(noCount == 2){
+        document.querySelector("h1").innerText = "You are hurting me 💔";
+    }
+    else {
+        document.querySelector("h1").innerText = "Last chance 🥺";
+    }
+}
+
+// Yes button logic (Music starts here)
+function yesFunction() {
+    document.getElementById("bgMusic").play();
+
+    document.getElementById("mainBox").innerHTML =
+    "<h1>Thank You So Much ❤️</h1><p>You just made my day special 💕</p>";
+}
+
+// Create falling hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
